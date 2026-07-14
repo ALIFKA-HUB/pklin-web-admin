@@ -949,3 +949,25 @@
   border-radius: 12px;
   font-weight: 500;
 }
+
+/* Ellipsis Utilities for Compact Tables */
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  line-height: 1.4;
+}
+
+.text-ellipsis-address {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+  line-height: 1.45;
+}
+

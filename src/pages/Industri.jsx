@@ -229,30 +229,40 @@ export default function Industri() {
               <thead>
                 <tr>
                   <th style={{ width: '60px' }}>No</th>
-                  <th>Nama Industri</th>
-                  <th>Alamat</th>
-                  <th style={{ width: '130px' }}>Latitude</th>
-                  <th style={{ width: '130px' }}>Longitude</th>
-                  <th style={{ width: '100px', textAlign: 'center' }}>Radius</th>
-                  <th style={{ width: '120px', textAlign: 'center' }}>Jumlah Siswa</th>
-                  <th style={{ width: '150px', textAlign: 'center' }}>Aksi</th>
+                  <th style={{ width: '220px' }}>Nama Industri</th>
+                  <th style={{ width: '320px' }}>Alamat</th>
+                  <th style={{ width: '180px' }}>Koordinat (Lat, Lon)</th>
+                  <th style={{ width: '90px', textAlign: 'center' }}>Radius</th>
+                  <th style={{ width: '110px', textAlign: 'center' }}>Jumlah Siswa</th>
+                  <th style={{ width: '130px', textAlign: 'center' }}>Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredIndustri.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="empty-state">Tidak ada data mitra industri ditemukan.</td>
+                    <td colSpan="7" className="empty-state">Tidak ada data mitra industri ditemukan.</td>
                   </tr>
                 ) : (
                   filteredIndustri.map((ind, idx) => (
                     <tr key={ind.id}>
                       <td>{idx + 1}</td>
-                      <td className="font-name">{ind.nama}</td>
-                      <td style={{ fontSize: '0.825rem', color: 'var(--text-secondary)' }}>
-                        {ind.alamat || <span className="unassigned">- Tidak ada alamat -</span>}
+                      <td className="font-name">
+                        <div className="text-ellipsis-2" title={ind.nama}>
+                          {ind.nama}
+                        </div>
                       </td>
-                      <td className="font-mono">{ind.latitude}</td>
-                      <td className="font-mono">{ind.longitude}</td>
+                      <td>
+                        {ind.alamat ? (
+                          <div className="text-ellipsis-address" title={ind.alamat}>
+                            {ind.alamat}
+                          </div>
+                        ) : (
+                          <span className="unassigned">- Tidak ada alamat -</span>
+                        )}
+                      </td>
+                      <td className="font-mono" style={{ fontSize: '0.8rem' }}>
+                        {ind.latitude}, {ind.longitude}
+                      </td>
                       <td style={{ textAlign: 'center' }}>{ind.radius} m</td>
                       <td style={{ textAlign: 'center' }}>
                         <span className="badge-jurusan" style={{ backgroundColor: '#FFF7ED', color: '#C2410C' }}>
