@@ -213,48 +213,50 @@ export default function Guru() {
       {error && <div className="error-banner" style={{ margin: '1rem 0' }}>{error}</div>}
 
       {/* Table Section */}
-      <div className="card table-container">
-        {loading ? (
-          <div className="loading-state">Memuat data guru pembimbing...</div>
-        ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th style={{ width: '60px' }}>No</th>
-                <th>Nama Guru</th>
-                <th style={{ width: '150px' }}>NIP</th>
-                <th>Nomor WhatsApp</th>
-                <th style={{ textAlign: 'center' }}>Jumlah Bimbingan</th>
-                <th style={{ width: '150px', textAlign: 'center' }}>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredGuru.length === 0 ? (
+      <div className="double-bezel-outer" style={{ marginTop: '1rem' }}>
+        <div className="double-bezel-inner table-container" style={{ padding: 0 }}>
+          {loading ? (
+            <div className="loading-state">Memuat data guru pembimbing...</div>
+          ) : (
+            <table className="admin-table">
+              <thead>
                 <tr>
-                  <td colSpan="6" className="empty-state">Tidak ada data guru pembimbing ditemukan.</td>
+                  <th style={{ width: '60px' }}>No</th>
+                  <th>Nama Guru</th>
+                  <th style={{ width: '150px' }}>NIP</th>
+                  <th>Nomor WhatsApp</th>
+                  <th style={{ textAlign: 'center' }}>Jumlah Bimbingan</th>
+                  <th style={{ width: '150px', textAlign: 'center' }}>Aksi</th>
                 </tr>
-              ) : (
-                filteredGuru.map((g, idx) => (
-                  <tr key={g.id}>
-                    <td>{idx + 1}</td>
-                    <td className="font-name">{g.nama}</td>
-                    <td className="font-mono">{g.nip}</td>
-                    <td className="font-mono">{g.no_whatsapp || <span className="unassigned">-</span>}</td>
-                    <td style={{ textAlign: 'center' }}>
-                      <span className="badge-jurusan" style={{ backgroundColor: '#ECFDF5', color: '#047857' }}>
-                        {g.jumlah_siswa} Siswa
-                      </span>
-                    </td>
-                    <td className="action-buttons">
-                      <button className="btn-edit" onClick={() => openEditModal(g)}>Edit</button>
-                      <button className="btn-delete" onClick={() => openDeleteModal(g)}>Hapus</button>
-                    </td>
+              </thead>
+              <tbody>
+                {filteredGuru.length === 0 ? (
+                  <tr>
+                    <td colSpan="6" className="empty-state">Tidak ada data guru pembimbing ditemukan.</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        )}
+                ) : (
+                  filteredGuru.map((g, idx) => (
+                    <tr key={g.id}>
+                      <td>{idx + 1}</td>
+                      <td className="font-name">{g.nama}</td>
+                      <td className="font-mono">{g.nip}</td>
+                      <td className="font-mono">{g.no_whatsapp || <span className="unassigned">-</span>}</td>
+                      <td style={{ textAlign: 'center' }}>
+                        <span className="badge-jurusan" style={{ backgroundColor: '#ECFDF5', color: '#047857' }}>
+                          {g.jumlah_siswa} Siswa
+                        </span>
+                      </td>
+                      <td className="action-buttons">
+                        <button className="btn-edit" onClick={() => openEditModal(g)}>Edit</button>
+                        <button className="btn-delete" onClick={() => openDeleteModal(g)}>Hapus</button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
 
       {/* Add Modal */}

@@ -282,70 +282,72 @@ export default function Siswa() {
       {error && <div className="error-banner" style={{ margin: '1rem 0' }}>{error}</div>}
 
       {/* Table Section */}
-      <div className="card table-container">
-        {loading ? (
-          <div className="loading-state">Memuat data siswa...</div>
-        ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th style={{ width: '60px' }}>No</th>
-                <th>Nama</th>
-                <th style={{ width: '130px' }}>NISN</th>
-                <th>Kelas</th>
-                <th>Jurusan</th>
-                <th>Industri</th>
-                <th>Guru Pembimbing</th>
-                <th style={{ width: '150px', textAlign: 'center' }}>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {siswa.length === 0 ? (
+      <div className="double-bezel-outer" style={{ marginTop: '1rem' }}>
+        <div className="double-bezel-inner table-container" style={{ padding: 0 }}>
+          {loading ? (
+            <div className="loading-state">Memuat data siswa...</div>
+          ) : (
+            <table className="admin-table">
+              <thead>
                 <tr>
-                  <td colSpan="8" className="empty-state">Tidak ada data siswa ditemukan.</td>
+                  <th style={{ width: '60px' }}>No</th>
+                  <th>Nama</th>
+                  <th style={{ width: '130px' }}>NISN</th>
+                  <th>Kelas</th>
+                  <th>Jurusan</th>
+                  <th>Industri</th>
+                  <th>Guru Pembimbing</th>
+                  <th style={{ width: '150px', textAlign: 'center' }}>Aksi</th>
                 </tr>
-              ) : (
-                siswa.map((s, idx) => (
-                  <tr key={s.id}>
-                    <td>{startNumber + idx}</td>
-                    <td className="font-name">{s.nama}</td>
-                    <td className="font-mono">{s.nisn}</td>
-                    <td>{s.kelas}</td>
-                    <td><span className="badge-jurusan">{s.jurusan}</span></td>
-                    <td>{s.industri || <span className="unassigned">- Belum diplot -</span>}</td>
-                    <td>{s.guru_pembimbing || <span className="unassigned">- Belum diplot -</span>}</td>
-                    <td className="action-buttons">
-                      <button className="btn-edit" onClick={() => openEditModal(s)}>Edit</button>
-                      <button className="btn-delete" onClick={() => openDeleteModal(s)}>Hapus</button>
-                    </td>
+              </thead>
+              <tbody>
+                {siswa.length === 0 ? (
+                  <tr>
+                    <td colSpan="8" className="empty-state">Tidak ada data siswa ditemukan.</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        )}
+                ) : (
+                  siswa.map((s, idx) => (
+                    <tr key={s.id}>
+                      <td>{startNumber + idx}</td>
+                      <td className="font-name">{s.nama}</td>
+                      <td className="font-mono">{s.nisn}</td>
+                      <td>{s.kelas}</td>
+                      <td><span className="badge-jurusan">{s.jurusan}</span></td>
+                      <td>{s.industri || <span className="unassigned">- Belum diplot -</span>}</td>
+                      <td>{s.guru_pembimbing || <span className="unassigned">- Belum diplot -</span>}</td>
+                      <td className="action-buttons">
+                        <button className="btn-edit" onClick={() => openEditModal(s)}>Edit</button>
+                        <button className="btn-delete" onClick={() => openDeleteModal(s)}>Hapus</button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          )}
 
-        {/* Pagination Panel */}
-        <div className="pagination-bar">
-          <div className="pagination-info">
-            Menampilkan <strong>{startNumber}</strong> - <strong>{endNumber}</strong> dari <strong>{total}</strong> siswa
-          </div>
-          <div className="pagination-controls">
-            <button 
-              className="btn-page" 
-              onClick={() => setPage(p => Math.max(p - 1, 1))}
-              disabled={page === 1}
-            >
-              Sebelumnya
-            </button>
-            <span className="page-number">Halaman {page} dari {totalPages}</span>
-            <button 
-              className="btn-page" 
-              onClick={() => setPage(p => Math.min(p + 1, totalPages))}
-              disabled={page === totalPages}
-            >
-              Selanjutnya
-            </button>
+          {/* Pagination Panel */}
+          <div className="pagination-bar">
+            <div className="pagination-info">
+              Menampilkan <strong>{startNumber}</strong> - <strong>{endNumber}</strong> dari <strong>{total}</strong> siswa
+            </div>
+            <div className="pagination-controls">
+              <button 
+                className="btn-page" 
+                onClick={() => setPage(p => Math.max(p - 1, 1))}
+                disabled={page === 1}
+              >
+                Sebelumnya
+              </button>
+              <span className="page-number">Halaman {page} dari {totalPages}</span>
+              <button 
+                className="btn-page" 
+                onClick={() => setPage(p => Math.min(p + 1, totalPages))}
+                disabled={page === totalPages}
+              >
+                Selanjutnya
+              </button>
+            </div>
           </div>
         </div>
       </div>
