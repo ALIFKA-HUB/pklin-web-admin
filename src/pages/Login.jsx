@@ -20,8 +20,8 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:8000/api/login', {
-        nomor_induk: nomorInduk,
+      const response = await axios.post('http://localhost:8000/api/admin/login', {
+        username: nomorInduk,
         password: password,
       });
 
