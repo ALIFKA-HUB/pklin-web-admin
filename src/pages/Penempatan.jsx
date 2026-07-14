@@ -179,7 +179,7 @@ export default function Penempatan() {
         </div>
 
         <button className="btn-add-siswa" onClick={fetchData} disabled={loading}>
-          🔄 Refresh Data
+          Refresh Data
         </button>
       </div>
 
