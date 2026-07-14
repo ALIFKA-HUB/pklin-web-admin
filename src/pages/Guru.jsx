@@ -191,6 +191,7 @@ export default function Guru() {
 
   return (
     <div className="guru-page">
+      <h1 className="page-title">Kelola Data Guru</h1>
       {/* Search & Actions Panel */}
       <div className="siswa-header-panel">
         <div className="filter-bar">

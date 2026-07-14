@@ -236,6 +236,7 @@ export default function Siswa() {
 
   return (
     <div className="siswa-page">
+      <h1 className="page-title">Kelola Data Siswa</h1>
       {/* Search & Actions Panel */}
       <div className="siswa-header-panel">
         <div className="filter-bar">
