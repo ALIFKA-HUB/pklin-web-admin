@@ -1,23 +1,16 @@
-# PKLin Web Admin
+# React + Vite
 
-Web Admin Dashboard for school administrators to manage students, teachers, companies (industri), and view school-wide attendance recaps.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Tech Stack & Design
-- **Mazer Template** (base structure)
-- **HTML / CSS / Vanilla JavaScript**
-- **Theme Color**: PKLin custom color overrides (Ink Navy, Signal Amber, Verified Teal)
-- **API integration**: Communicates with the `pklin-backend-api` REST endpoints.
+Currently, two official plugins are available:
 
-## Folder Structure
-- `index.html`: Entry point page
-- `assets/`: Static resources
-  - `css/`: Theme colors & Mazer override stylesheets (e.g. `pklin-theme-override.css`)
-  - `js/`: Frontend application scripts (auth verification, API integration)
-  - `images/`: Icons, logos, and UI assets
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Planned Implementation (Phase 5)
-1. **Theme Slicing**: Import Mazer dependencies and override primary colors to match the design system.
-2. **Admin Auth**: Integrate with `/admin/login` API to get session JWT.
-3. **Data Management pages**: Build CRUD forms for Student, Teacher, and Industri directories.
-4. **Placement plotting page**: Interface to map students to placement industries and guru pembimbing.
-5. **Recap table**: Dynamic data grid using Hoppscotch/API results to render attendance metrics with digital-stamp badges.
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
