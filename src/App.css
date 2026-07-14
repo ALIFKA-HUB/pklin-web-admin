@@ -53,6 +53,8 @@
   font-size: 0.875rem;
   color: #64748B;
   transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
 }
 
 .sidebar-item:hover {
@@ -60,10 +62,169 @@
   background-color: #F8FAFC;
 }
 
-.sidebar-item.active {
-  background-color: #F1F5F9; /* Slate 100 */
+.sidebar-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 0.75rem;
+  color: #64748B;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-item:hover .sidebar-icon {
+  color: #0F172A;
+}
+
+/* Dashboard Active Highlight - Soft Blue */
+.sidebar-item.active-db {
+  background-color: #EFF6FF; /* Blue 50 */
+  color: #1D4ED8; /* Blue 700 */
+  font-weight: 600;
+}
+
+.sidebar-item.active-db .sidebar-icon {
+  color: #2563EB;
+}
+
+/* Dropdown Header styling */
+.sidebar-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.sidebar-dropdown-left {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-dropdown-header.parent-active {
+  background-color: #F8FAFC;
   color: #0F172A;
   font-weight: 600;
+}
+
+.sidebar-dropdown-header.parent-active .sidebar-icon {
+  color: #0F172A;
+}
+
+.sidebar-chevron {
+  width: 14px;
+  height: 14px;
+  color: #94A3B8;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-chevron.open {
+  transform: rotate(180deg);
+  color: #0F172A;
+}
+
+/* Dropdown sub-items container */
+.sidebar-dropdown-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 1.25rem;
+  margin-left: 0.75rem;
+  border-left: 1px dashed #E2E8F0;
+}
+
+.sidebar-dropdown-container.show {
+  max-height: 300px;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-sub-item {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.825rem;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.sidebar-sub-item:hover {
+  color: #0F172A;
+  background-color: #F8FAFC;
+}
+
+.sidebar-sub-icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 0.65rem;
+  color: #94A3B8;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-sub-item:hover .sidebar-sub-icon {
+  color: #0F172A;
+}
+
+/* Siswa Active Highlight - Soft Emerald */
+.sidebar-sub-item.active-siswa {
+  background-color: #ECFDF5; /* Emerald 50 */
+  color: #047857; /* Emerald 700 */
+  font-weight: 600;
+}
+
+.sidebar-sub-item.active-siswa .sidebar-sub-icon {
+  color: #059669;
+}
+
+/* Guru Active Highlight - Soft Purple */
+.sidebar-sub-item.active-guru {
+  background-color: #F5F3FF; /* Purple 50 */
+  color: #6D28D9; /* Purple 700 */
+  font-weight: 600;
+}
+
+.sidebar-sub-item.active-guru .sidebar-sub-icon {
+  color: #7C3AED;
+}
+
+/* Industri Active Highlight - Soft Orange */
+.sidebar-sub-item.active-industri {
+  background-color: #FFF7ED; /* Orange 50 */
+  color: #C2410C; /* Orange 700 */
+  font-weight: 600;
+}
+
+.sidebar-sub-item.active-industri .sidebar-sub-icon {
+  color: #EA580C;
+}
+
+/* Penempatan Active Highlight - Soft Indigo */
+.sidebar-item.active-penempatan {
+  background-color: #EEF2FF; /* Indigo 50 */
+  color: #4338CA; /* Indigo 700 */
+  font-weight: 600;
+}
+
+.sidebar-item.active-penempatan .sidebar-icon {
+  color: #4F46E5;
+}
+
+/* Rekap Active Highlight - Soft Teal */
+.sidebar-item.active-rekap {
+  background-color: #F0FDFA; /* Teal 50 */
+  color: #0F766E; /* Teal 700 */
+  font-weight: 600;
+}
+
+.sidebar-item.active-rekap .sidebar-icon {
+  color: #0D9488;
 }
 
 .sidebar-logout {
@@ -79,6 +240,7 @@
   border: 1px solid rgba(239, 68, 68, 0.1);
   background-color: rgba(239, 68, 68, 0.02);
   justify-content: center;
+  width: 100%;
 }
 
 .sidebar-logout:hover {
