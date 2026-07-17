@@ -1,8 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const KELAS_OPTIONS = ['12 RPL 1', '12 RPL 2', '12 TKJ 1', '12 TKJ 2', '12 MM 1', '12 MM 2'];
-const JURUSAN_OPTIONS = ['RPL', 'TKJ', 'MM'];
+const ANGKATAN_OPTIONS = ['11', '12'];
+const JURUSAN_DATA = {
+  'MPLB': ['MP 1', 'MP 2', 'MP 3', 'ML 1', 'ML 2'],
+  'PPLG': ['RPL 1', 'RPL 2', 'RPL 3'],
+  'PS': ['BR 1', 'BD 1', 'BD 2'],
+  'TJKT': ['TR 1', 'TK 1', 'TK 2'],
+  'AKKUL': ['AK 1', 'AK 2', 'AK 3', 'PB 1'],
+};
+const JURUSAN_OPTIONS = Object.keys(JURUSAN_DATA);
+const KELAS_OPTIONS = [];
+ANGKATAN_OPTIONS.forEach(a => {
+  Object.values(JURUSAN_DATA).forEach(kelasArr => {
+    kelasArr.forEach(k => KELAS_OPTIONS.push(`${a} ${k}`));
+  });
+});
 
 export default function Siswa() {
   // Data list states
@@ -35,8 +48,9 @@ export default function Siswa() {
     nama: '',
     nisn: '',
     tanggal_lahir: '',
-    kelas: KELAS_OPTIONS[0],
-    jurusan: JURUSAN_OPTIONS[0],
+    angkatan: ANGKATAN_OPTIONS[1],
+    jurusan: JURUSAN_OPTIONS[1],
+    kelas_detail: JURUSAN_DATA[JURUSAN_OPTIONS[1]][0],
     id_industri: '',
     id_guru_pembimbing: '',
   });
@@ -102,8 +116,9 @@ export default function Siswa() {
       nama: '',
       nisn: '',
       tanggal_lahir: '',
-      kelas: KELAS_OPTIONS[0],
-      jurusan: JURUSAN_OPTIONS[0],
+      angkatan: ANGKATAN_OPTIONS[1],
+      jurusan: JURUSAN_OPTIONS[1],
+      kelas_detail: JURUSAN_DATA[JURUSAN_OPTIONS[1]][0],
       id_industri: '',
       id_guru_pembimbing: '',
     });
@@ -127,8 +142,9 @@ export default function Siswa() {
         nama: details.nama,
         nisn: details.nisn,
         tanggal_lahir: details.tanggal_lahir || '',
-        kelas: details.kelas || KELAS_OPTIONS[0],
-        jurusan: details.jurusan || JURUSAN_OPTIONS[0],
+        angkatan: (details.kelas || '').split(' ')[0] || ANGKATAN_OPTIONS[1],
+        jurusan: JURUSAN_OPTIONS.includes(details.jurusan) ? details.jurusan : JURUSAN_OPTIONS[1],
+        kelas_detail: (details.kelas || '').split(' ').slice(1).join(' ') || JURUSAN_DATA[JURUSAN_OPTIONS.includes(details.jurusan) ? details.jurusan : JURUSAN_OPTIONS[1]][0],
         id_industri: details.industri ? details.industri.id : '',
         id_guru_pembimbing: details.guru_pembimbing ? details.guru_pembimbing.id : '',
       });
@@ -158,7 +174,7 @@ export default function Siswa() {
       nama: formData.nama,
       nisn: formData.nisn,
       tanggal_lahir: formData.tanggal_lahir,
-      kelas: formData.kelas,
+      kelas: `${formData.angkatan} ${formData.kelas_detail}`,
       jurusan: formData.jurusan,
       id_industri: formData.id_industri ? Number(formData.id_industri) : null,
       id_guru_pembimbing: formData.id_guru_pembimbing ? Number(formData.id_guru_pembimbing) : null,
@@ -356,104 +372,126 @@ export default function Siswa() {
       {/* Add Modal */}
       {showAddModal && (
         <div className="modal-overlay">
-          <div className="modal-card">
+          <div className="modal-card" style={{ maxWidth: '680px' }}>
             <div className="modal-header">
               <h3>Tambah Siswa Baru</h3>
               <button className="btn-close" onClick={() => setShowAddModal(false)}>&times;</button>
             </div>
             <form onSubmit={handleAddSubmit}>
               <div className="modal-body">
-                <div className="form-group">
-                  <label className="form-label">Nama Lengkap</label>
-                  <input 
-                    type="text" 
-                    className={`form-input ${fieldErrors.nama ? 'input-error' : ''}`}
-                    value={formData.nama}
-                    onChange={(e) => setFormData({...formData, nama: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.nama && <span className="field-error-text">{fieldErrors.nama[0]}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">NISN (10 Digit)</label>
-                  <input 
-                    type="text" 
-                    maxLength="10"
-                    className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
-                    value={formData.nisn}
-                    onChange={(e) => setFormData({...formData, nisn: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Tanggal Lahir</label>
-                  <input 
-                    type="date" 
-                    className={`form-input ${fieldErrors.tanggal_lahir ? 'input-error' : ''}`}
-                    value={formData.tanggal_lahir}
-                    onChange={(e) => setFormData({...formData, tanggal_lahir: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.tanggal_lahir && <span className="field-error-text">{fieldErrors.tanggal_lahir[0]}</span>}
-                  <span className="field-help-text">Password default akan di-generate otomatis dari: DDMMYY + 3 digit terakhir NISN</span>
-                </div>
-
-                <div className="form-grid">
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
                   <div className="form-group">
-                    <label className="form-label">Kelas</label>
+                    <label className="form-label">Nama Lengkap</label>
+                    <input 
+                      type="text" 
+                      className={`form-input ${fieldErrors.nama ? 'input-error' : ''}`}
+                      value={formData.nama}
+                      onChange={(e) => setFormData({...formData, nama: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.nama && <span className="field-error-text">{fieldErrors.nama[0]}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">NISN (10 Digit)</label>
+                    <input 
+                      type="text" 
+                      maxLength="10"
+                      className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
+                      value={formData.nisn}
+                      onChange={(e) => setFormData({...formData, nisn: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}
+                  </div>
+                </div>
+
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
+                  <div className="form-group">
+                    <label className="form-label">Tanggal Lahir</label>
+                    <input 
+                      type="date" 
+                      className={`form-input ${fieldErrors.tanggal_lahir ? 'input-error' : ''}`}
+                      value={formData.tanggal_lahir}
+                      onChange={(e) => setFormData({...formData, tanggal_lahir: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.tanggal_lahir && <span className="field-error-text">{fieldErrors.tanggal_lahir[0]}</span>}
+                    <span className="field-help-text" style={{ fontSize: '0.7rem', marginTop: '0.25rem', display: 'block', color: '#64748B' }}>
+                      Password: DDMMYY + 3 digit terakhir NISN
+                    </span>
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Angkatan Kelas</label>
                     <select 
                       className="form-input"
-                      value={formData.kelas}
-                      onChange={(e) => setFormData({...formData, kelas: e.target.value})}
+                      value={formData.angkatan}
+                      onChange={(e) => setFormData({...formData, angkatan: e.target.value})}
                     >
-                      {KELAS_OPTIONS.map(k => (
-                        <option key={k} value={k}>{k}</option>
+                      {ANGKATAN_OPTIONS.map(a => (
+                        <option key={a} value={a}>{a}</option>
                       ))}
                     </select>
                   </div>
+                </div>
+
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Jurusan</label>
                     <select 
                       className="form-input"
                       value={formData.jurusan}
-                      onChange={(e) => setFormData({...formData, jurusan: e.target.value})}
+                      onChange={(e) => setFormData({...formData, jurusan: e.target.value, kelas_detail: JURUSAN_DATA[e.target.value][0]})}
                     >
                       {JURUSAN_OPTIONS.map(j => (
                         <option key={j} value={j}>{j}</option>
                       ))}
                     </select>
                   </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Kelas Spesifik</label>
+                    <select 
+                      className="form-input"
+                      value={formData.kelas_detail}
+                      onChange={(e) => setFormData({...formData, kelas_detail: e.target.value})}
+                    >
+                      {JURUSAN_DATA[formData.jurusan]?.map(k => (
+                        <option key={k} value={k}>{formData.angkatan} {k}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Mitra Industri (Opsional)</label>
-                  <select 
-                    className="form-input"
-                    value={formData.id_industri}
-                    onChange={(e) => setFormData({...formData, id_industri: e.target.value})}
-                  >
-                    <option value="">-- Belum Ditempatkan --</option>
-                    {industriList.map(i => (
-                      <option key={i.id} value={i.id}>{i.nama_industri}</option>
-                    ))}
-                  </select>
-                </div>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label className="form-label">Mitra Industri (Opsional)</label>
+                    <select 
+                      className="form-input"
+                      value={formData.id_industri}
+                      onChange={(e) => setFormData({...formData, id_industri: e.target.value})}
+                    >
+                      <option value="">-- Belum Ditempatkan --</option>
+                      {industriList.map(i => (
+                        <option key={i.id} value={i.id}>{i.nama_industri}</option>
+                      ))}
+                    </select>
+                  </div>
 
-                <div className="form-group">
-                  <label className="form-label">Guru Pembimbing (Opsional)</label>
-                  <select 
-                    className="form-input"
-                    value={formData.id_guru_pembimbing}
-                    onChange={(e) => setFormData({...formData, id_guru_pembimbing: e.target.value})}
-                  >
-                    <option value="">-- Belum Ditunjuk --</option>
-                    {guruList.map(g => (
-                      <option key={g.id} value={g.id}>{g.nama}</option>
-                    ))}
-                  </select>
+                  <div className="form-group">
+                    <label className="form-label">Guru Pembimbing (Opsional)</label>
+                    <select 
+                      className="form-input"
+                      value={formData.id_guru_pembimbing}
+                      onChange={(e) => setFormData({...formData, id_guru_pembimbing: e.target.value})}
+                    >
+                      <option value="">-- Belum Ditunjuk --</option>
+                      {guruList.map(g => (
+                        <option key={g.id} value={g.id}>{g.nama}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               </div>
               <div className="modal-footer">
@@ -470,103 +508,123 @@ export default function Siswa() {
       {/* Edit Modal */}
       {showEditModal && (
         <div className="modal-overlay">
-          <div className="modal-card">
+          <div className="modal-card" style={{ maxWidth: '680px' }}>
             <div className="modal-header">
               <h3>Edit Data Siswa</h3>
               <button className="btn-close" onClick={() => setShowEditModal(false)}>&times;</button>
             </div>
             <form onSubmit={handleEditSubmit}>
               <div className="modal-body">
-                <div className="form-group">
-                  <label className="form-label">Nama Lengkap</label>
-                  <input 
-                    type="text" 
-                    className={`form-input ${fieldErrors.nama ? 'input-error' : ''}`}
-                    value={formData.nama}
-                    onChange={(e) => setFormData({...formData, nama: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.nama && <span className="field-error-text">{fieldErrors.nama[0]}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">NISN (10 Digit)</label>
-                  <input 
-                    type="text" 
-                    maxLength="10"
-                    className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
-                    value={formData.nisn}
-                    onChange={(e) => setFormData({...formData, nisn: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Tanggal Lahir</label>
-                  <input 
-                    type="date" 
-                    className={`form-input ${fieldErrors.tanggal_lahir ? 'input-error' : ''}`}
-                    value={formData.tanggal_lahir}
-                    onChange={(e) => setFormData({...formData, tanggal_lahir: e.target.value})}
-                    required
-                  />
-                  {fieldErrors.tanggal_lahir && <span className="field-error-text">{fieldErrors.tanggal_lahir[0]}</span>}
-                </div>
-
-                <div className="form-grid">
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
                   <div className="form-group">
-                    <label className="form-label">Kelas</label>
+                    <label className="form-label">Nama Lengkap</label>
+                    <input 
+                      type="text" 
+                      className={`form-input ${fieldErrors.nama ? 'input-error' : ''}`}
+                      value={formData.nama}
+                      onChange={(e) => setFormData({...formData, nama: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.nama && <span className="field-error-text">{fieldErrors.nama[0]}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">NISN (10 Digit)</label>
+                    <input 
+                      type="text" 
+                      maxLength="10"
+                      className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
+                      value={formData.nisn}
+                      onChange={(e) => setFormData({...formData, nisn: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}
+                  </div>
+                </div>
+
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
+                  <div className="form-group">
+                    <label className="form-label">Tanggal Lahir</label>
+                    <input 
+                      type="date" 
+                      className={`form-input ${fieldErrors.tanggal_lahir ? 'input-error' : ''}`}
+                      value={formData.tanggal_lahir}
+                      onChange={(e) => setFormData({...formData, tanggal_lahir: e.target.value})}
+                      required
+                    />
+                    {fieldErrors.tanggal_lahir && <span className="field-error-text">{fieldErrors.tanggal_lahir[0]}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Angkatan Kelas</label>
                     <select 
                       className="form-input"
-                      value={formData.kelas}
-                      onChange={(e) => setFormData({...formData, kelas: e.target.value})}
+                      value={formData.angkatan}
+                      onChange={(e) => setFormData({...formData, angkatan: e.target.value})}
                     >
-                      {KELAS_OPTIONS.map(k => (
-                        <option key={k} value={k}>{k}</option>
+                      {ANGKATAN_OPTIONS.map(a => (
+                        <option key={a} value={a}>{a}</option>
                       ))}
                     </select>
                   </div>
+                </div>
+
+                <div className="form-grid" style={{ marginBottom: '1rem' }}>
                   <div className="form-group">
                     <label className="form-label">Jurusan</label>
                     <select 
                       className="form-input"
                       value={formData.jurusan}
-                      onChange={(e) => setFormData({...formData, jurusan: e.target.value})}
+                      onChange={(e) => setFormData({...formData, jurusan: e.target.value, kelas_detail: JURUSAN_DATA[e.target.value][0]})}
                     >
                       {JURUSAN_OPTIONS.map(j => (
                         <option key={j} value={j}>{j}</option>
                       ))}
                     </select>
                   </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Kelas Spesifik</label>
+                    <select 
+                      className="form-input"
+                      value={formData.kelas_detail}
+                      onChange={(e) => setFormData({...formData, kelas_detail: e.target.value})}
+                    >
+                      {JURUSAN_DATA[formData.jurusan]?.map(k => (
+                        <option key={k} value={k}>{formData.angkatan} {k}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Mitra Industri (Opsional)</label>
-                  <select 
-                    className="form-input"
-                    value={formData.id_industri}
-                    onChange={(e) => setFormData({...formData, id_industri: e.target.value})}
-                  >
-                    <option value="">-- Belum Ditempatkan --</option>
-                    {industriList.map(i => (
-                      <option key={i.id} value={i.id}>{i.nama_industri}</option>
-                    ))}
-                  </select>
-                </div>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label className="form-label">Mitra Industri (Opsional)</label>
+                    <select 
+                      className="form-input"
+                      value={formData.id_industri}
+                      onChange={(e) => setFormData({...formData, id_industri: e.target.value})}
+                    >
+                      <option value="">-- Belum Ditempatkan --</option>
+                      {industriList.map(i => (
+                        <option key={i.id} value={i.id}>{i.nama_industri}</option>
+                      ))}
+                    </select>
+                  </div>
 
-                <div className="form-group">
-                  <label className="form-label">Guru Pembimbing (Opsional)</label>
-                  <select 
-                    className="form-input"
-                    value={formData.id_guru_pembimbing}
-                    onChange={(e) => setFormData({...formData, id_guru_pembimbing: e.target.value})}
-                  >
-                    <option value="">-- Belum Ditunjuk --</option>
-                    {guruList.map(g => (
-                      <option key={g.id} value={g.id}>{g.nama}</option>
-                    ))}
-                  </select>
+                  <div className="form-group">
+                    <label className="form-label">Guru Pembimbing (Opsional)</label>
+                    <select 
+                      className="form-input"
+                      value={formData.id_guru_pembimbing}
+                      onChange={(e) => setFormData({...formData, id_guru_pembimbing: e.target.value})}
+                    >
+                      <option value="">-- Belum Ditunjuk --</option>
+                      {guruList.map(g => (
+                        <option key={g.id} value={g.id}>{g.nama}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               </div>
               <div className="modal-footer">
