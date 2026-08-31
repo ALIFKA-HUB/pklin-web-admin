@@ -109,9 +109,15 @@ export default function Rekap() {
           </div>
         </div>
 
-        <button className="btn-add-siswa" onClick={fetchRekap} disabled={loading}>
-          Refresh Rekap
-        </button>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button className="btn-add-siswa" onClick={() => window.print()} style={{ backgroundColor: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Cetak / Export PDF
+          </button>
+          <button className="btn-add-siswa" onClick={fetchRekap} disabled={loading}>
+            Refresh Rekap
+          </button>
+        </div>
       </div>
 
       {error && <div className="error-banner" style={{ margin: '1rem 0' }}>{error}</div>}
@@ -125,19 +131,20 @@ export default function Rekap() {
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th style={{ width: '60px' }}>No</th>
+                  <th style={{ width: '50px' }}>No</th>
                   <th>Nama Siswa</th>
                   <th>NISN</th>
                   <th>Kelas</th>
-                  <th style={{ textAlign: 'center', width: '160px' }}>Total Hadir</th>
-                  <th style={{ textAlign: 'center', width: '160px' }}>Total Pending</th>
-                  <th style={{ textAlign: 'center', width: '160px' }}>Total Ditolak</th>
+                  <th style={{ textAlign: 'center', width: '130px' }}>Total Hadir</th>
+                  <th style={{ textAlign: 'center', width: '130px' }}>Izin / Sakit</th>
+                  <th style={{ textAlign: 'center', width: '130px' }}>Total Pending</th>
+                  <th style={{ textAlign: 'center', width: '130px' }}>Total Ditolak</th>
                 </tr>
               </thead>
               <tbody>
                 {rekap.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="empty-state">Tidak ada data rekapitulasi kehadiran ditemukan.</td>
+                    <td colSpan="8" className="empty-state">Tidak ada data rekapitulasi kehadiran ditemukan.</td>
                   </tr>
                 ) : (
                   rekap.map((r, idx) => (
@@ -151,6 +158,11 @@ export default function Rekap() {
                       <td style={{ textAlign: 'center' }}>
                         <span className="stamp-badge stamp-approved">
                           {r.total_hadir} Hadir
+                        </span>
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        <span className="stamp-badge stamp-pending" style={{ backgroundColor: '#FEF3C7', color: '#92400E', borderColor: '#FCD34D' }}>
+                          {(r.total_izin || 0) + (r.total_sakit || 0)} Izin
                         </span>
                       </td>
                       <td style={{ textAlign: 'center' }}>

@@ -1032,11 +1032,10 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-sans);
-  font-size: 0.775rem;
+  font-size: 0.725rem;
   font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  letter-spacing: normal;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
 }
 
 .stamp-approved {

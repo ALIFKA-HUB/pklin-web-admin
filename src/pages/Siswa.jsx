@@ -399,7 +399,7 @@ export default function Siswa() {
                       maxLength="10"
                       className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
                       value={formData.nisn}
-                      onChange={(e) => setFormData({...formData, nisn: e.target.value})}
+                      onChange={(e) => setFormData({...formData, nisn: e.target.value.replace(/\D/g, '')})}
                       required
                     />
                     {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}
@@ -535,7 +535,7 @@ export default function Siswa() {
                       maxLength="10"
                       className={`form-input ${fieldErrors.nisn ? 'input-error' : ''}`}
                       value={formData.nisn}
-                      onChange={(e) => setFormData({...formData, nisn: e.target.value})}
+                      onChange={(e) => setFormData({...formData, nisn: e.target.value.replace(/\D/g, '')})}
                       required
                     />
                     {fieldErrors.nisn && <span className="field-error-text">{fieldErrors.nisn[0]}</span>}

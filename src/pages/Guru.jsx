@@ -289,7 +289,7 @@ export default function Guru() {
                     maxLength="10"
                     className={`form-input ${fieldErrors.nip ? 'input-error' : ''}`}
                     value={formData.nip}
-                    onChange={(e) => setFormData({...formData, nip: e.target.value})}
+                    onChange={(e) => setFormData({...formData, nip: e.target.value.replace(/\D/g, '')})}
                     required
                   />
                   {fieldErrors.nip && <span className="field-error-text">{fieldErrors.nip[0]}</span>}
